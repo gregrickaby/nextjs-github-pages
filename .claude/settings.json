@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm run check)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run lint)",
+      "Bash(npm run test)",
+      "Bash(npm test)",
+      "Bash(npm run test:py)",
+      "Bash(npm run format)",
+      "Bash(npm run format:check)",
+      "Bash(npm run dev)",
+      "Bash(gh run list *)",
+      "Bash(gh run view *)",
+      "Bash(gh run watch *)",
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "mcp__claude-in-chrome__tabs_create_mcp",
+      "mcp__claude-in-chrome__navigate",
+      "mcp__claude-in-chrome__computer",
+      "mcp__claude-in-chrome__read_page",
+      "mcp__claude-in-chrome__find",
+      "mcp__claude-in-chrome__get_page_text",
+      "mcp__claude-in-chrome__read_console_messages",
+      "mcp__claude-in-chrome__read_network_requests",
+      "Bash(npm run content)"
+    ],
+    "ask": ["Bash(npm install *)", "Bash(npm uninstall *)"],
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(npm run build *)",
+      "Bash(npm run build)",
+      "Bash(npm run test:e2e *)",
+      "Bash(npm run test:e2e)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r \".tool_input.file_path // empty\" | { read -r f; [ -n \"$f\" ] && cd \"$CLAUDE_PROJECT_DIR\" || exit 0; if [ -x node_modules/.bin/vp ]; then node_modules/.bin/vp fmt --no-error-on-unmatched-pattern \"$f\"; else node_modules/.bin/oxfmt --no-error-on-unmatched-pattern \"$f\"; fi >/dev/null 2>&1; true; }"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledMcpjsonServers": []
+}
